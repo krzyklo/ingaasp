@@ -11,7 +11,7 @@
 #'
 #'@export
 PQ_eps_xy_f1 <- function(x, y) {
-    .Call('ingaasp2rcpp_PQ_eps_xy_f1', PACKAGE = 'ingaasp2rcpp', x, y)
+    .Call('_ingaasp2rcpp_PQ_eps_xy_f1', PACKAGE = 'ingaasp2rcpp', x, y)
 }
 
 #' Unstrained bandgap Eg in eV from polynomial eq.3
@@ -23,7 +23,7 @@ PQ_eps_xy_f1 <- function(x, y) {
 #'
 #'@export
 PQ_Eg_unstrained <- function(x, y) {
-    .Call('ingaasp2rcpp_PQ_Eg_unstrained', PACKAGE = 'ingaasp2rcpp', x, y)
+    .Call('_ingaasp2rcpp_PQ_Eg_unstrained', PACKAGE = 'ingaasp2rcpp', x, y)
 }
 
 #' Calculate Eg from X and Y
@@ -35,7 +35,7 @@ PQ_Eg_unstrained <- function(x, y) {
 #'
 #' @export
 PQ_Eg_XY <- function(x, y) {
-    .Call('ingaasp2rcpp_PQ_Eg_XY', PACKAGE = 'ingaasp2rcpp', x, y)
+    .Call('_ingaasp2rcpp_PQ_Eg_XY', PACKAGE = 'ingaasp2rcpp', x, y)
 }
 
 #'lattice constant from eps_xy and for InP substrate
@@ -47,7 +47,7 @@ PQ_Eg_XY <- function(x, y) {
 #' @return Lattice constant in nm units
 #' @export
 LatticeConst <- function(eps_xy) {
-    .Call('ingaasp2rcpp_LatticeConst', PACKAGE = 'ingaasp2rcpp', eps_xy)
+    .Call('_ingaasp2rcpp_LatticeConst', PACKAGE = 'ingaasp2rcpp', eps_xy)
 }
 
 #' Calculation of Y from arguments X and Strain using transformed eq. 1
@@ -60,7 +60,7 @@ LatticeConst <- function(eps_xy) {
 #' @param x Ga molar fraction
 #' @export
 PQ_Y_XStrain <- function(x, eps_xy) {
-    .Call('ingaasp2rcpp_PQ_Y_XStrain', PACKAGE = 'ingaasp2rcpp', x, eps_xy)
+    .Call('_ingaasp2rcpp_PQ_Y_XStrain', PACKAGE = 'ingaasp2rcpp', x, eps_xy)
 }
 
 #' Function for which we want to find roots
@@ -72,7 +72,7 @@ PQ_Y_XStrain <- function(x, eps_xy) {
 #'
 #' @export
 func4root <- function(x) {
-    .Call('ingaasp2rcpp_func4root', PACKAGE = 'ingaasp2rcpp', x)
+    .Call('_ingaasp2rcpp_func4root', PACKAGE = 'ingaasp2rcpp', x)
 }
 
 #' Main function for Eg,Strain -> X,Y
@@ -86,7 +86,7 @@ func4root <- function(x) {
 #'
 #' @export
 PQ_X_EgStrain <- function(Eg, eps_xy) {
-    .Call('ingaasp2rcpp_PQ_X_EgStrain', PACKAGE = 'ingaasp2rcpp', Eg, eps_xy)
+    .Call('_ingaasp2rcpp_PQ_X_EgStrain', PACKAGE = 'ingaasp2rcpp', Eg, eps_xy)
 }
 
 #' Convertsion of PL wavelength to bandgap in eV
@@ -98,7 +98,7 @@ PQ_X_EgStrain <- function(Eg, eps_xy) {
 #' @examples
 #' PL2Eg_f1(1200) # 1.033202 eV
 PL2Eg_f1 <- function(PL) {
-    .Call('ingaasp2rcpp_PL2Eg_f1', PACKAGE = 'ingaasp2rcpp', PL)
+    .Call('_ingaasp2rcpp_PL2Eg_f1', PACKAGE = 'ingaasp2rcpp', PL)
 }
 
 #' Conversion of Bandgap into photoluminescence (PL) wavelength in nm
@@ -110,7 +110,7 @@ PL2Eg_f1 <- function(PL) {
 #'
 #' @export
 Eg2PL_f1 <- function(Eg) {
-    .Call('ingaasp2rcpp_Eg2PL_f1', PACKAGE = 'ingaasp2rcpp', Eg)
+    .Call('_ingaasp2rcpp_Eg2PL_f1', PACKAGE = 'ingaasp2rcpp', Eg)
 }
 
 #' Finding X molar fraction from Y molar fraction and Strain
@@ -125,6 +125,6 @@ Eg2PL_f1 <- function(Eg) {
 #' @return double, x (Ga) molar fraction
 #' @export
 PQ_X_YStrain <- function(y, strain) {
-    .Call('ingaasp2rcpp_PQ_X_YStrain', PACKAGE = 'ingaasp2rcpp', y, strain)
+    .Call('_ingaasp2rcpp_PQ_X_YStrain', PACKAGE = 'ingaasp2rcpp', y, strain)
 }
 

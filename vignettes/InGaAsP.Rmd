@@ -84,6 +84,7 @@ points(fig1a$x,fig1a$Str0,col="blue") # 0% strain line, y=ax+b - linear relation
 lines(modPQ_XY_EgStrain(seq(0.72,1.35,0.05),0),col="red",lwd=2)
 lines(modPQ_XY_EgStrain(seq(0.72,1.35,0.05),0.005),col="orange",lwd=1.5) #0.5% strain line
 lines(modPQ_XY_EgStrain(seq(0.705,1.2,0.05),-0.005),col="red",lwd=1.5) #-0.5% strain line
+curve(2.3*x^1,0,1)
 
 points(fig1a$x,fig1a$Str0,col="blue") # 0 strain line, y=ax+b - linear relation between them to get 0 strain
 points(fig1a$x,fig1a$Eg4,col="brown") # 

@@ -5,9 +5,14 @@
 
 using namespace Rcpp;
 
+#ifdef RCPP_USE_GLOBAL_ROSTREAM
+Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
+Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
+#endif
+
 // PQ_eps_xy_f1
 double PQ_eps_xy_f1(double x, double y);
-RcppExport SEXP ingaasp2rcpp_PQ_eps_xy_f1(SEXP xSEXP, SEXP ySEXP) {
+RcppExport SEXP _ingaasp2rcpp_PQ_eps_xy_f1(SEXP xSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -19,7 +24,7 @@ END_RCPP
 }
 // PQ_Eg_unstrained
 double PQ_Eg_unstrained(double x, double y);
-RcppExport SEXP ingaasp2rcpp_PQ_Eg_unstrained(SEXP xSEXP, SEXP ySEXP) {
+RcppExport SEXP _ingaasp2rcpp_PQ_Eg_unstrained(SEXP xSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -31,7 +36,7 @@ END_RCPP
 }
 // PQ_Eg_XY
 double PQ_Eg_XY(double x, double y);
-RcppExport SEXP ingaasp2rcpp_PQ_Eg_XY(SEXP xSEXP, SEXP ySEXP) {
+RcppExport SEXP _ingaasp2rcpp_PQ_Eg_XY(SEXP xSEXP, SEXP ySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -43,7 +48,7 @@ END_RCPP
 }
 // LatticeConst
 double LatticeConst(double eps_xy);
-RcppExport SEXP ingaasp2rcpp_LatticeConst(SEXP eps_xySEXP) {
+RcppExport SEXP _ingaasp2rcpp_LatticeConst(SEXP eps_xySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -54,7 +59,7 @@ END_RCPP
 }
 // PQ_Y_XStrain
 double PQ_Y_XStrain(double x, double eps_xy);
-RcppExport SEXP ingaasp2rcpp_PQ_Y_XStrain(SEXP xSEXP, SEXP eps_xySEXP) {
+RcppExport SEXP _ingaasp2rcpp_PQ_Y_XStrain(SEXP xSEXP, SEXP eps_xySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -66,7 +71,7 @@ END_RCPP
 }
 // func4root
 double func4root(double x);
-RcppExport SEXP ingaasp2rcpp_func4root(SEXP xSEXP) {
+RcppExport SEXP _ingaasp2rcpp_func4root(SEXP xSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -77,7 +82,7 @@ END_RCPP
 }
 // PQ_X_EgStrain
 double PQ_X_EgStrain(double Eg, double eps_xy);
-RcppExport SEXP ingaasp2rcpp_PQ_X_EgStrain(SEXP EgSEXP, SEXP eps_xySEXP) {
+RcppExport SEXP _ingaasp2rcpp_PQ_X_EgStrain(SEXP EgSEXP, SEXP eps_xySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -89,7 +94,7 @@ END_RCPP
 }
 // PL2Eg_f1
 double PL2Eg_f1(double PL);
-RcppExport SEXP ingaasp2rcpp_PL2Eg_f1(SEXP PLSEXP) {
+RcppExport SEXP _ingaasp2rcpp_PL2Eg_f1(SEXP PLSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -100,7 +105,7 @@ END_RCPP
 }
 // Eg2PL_f1
 double Eg2PL_f1(double Eg);
-RcppExport SEXP ingaasp2rcpp_Eg2PL_f1(SEXP EgSEXP) {
+RcppExport SEXP _ingaasp2rcpp_Eg2PL_f1(SEXP EgSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -111,7 +116,7 @@ END_RCPP
 }
 // PQ_X_YStrain
 double PQ_X_YStrain(double y, double strain);
-RcppExport SEXP ingaasp2rcpp_PQ_X_YStrain(SEXP ySEXP, SEXP strainSEXP) {
+RcppExport SEXP _ingaasp2rcpp_PQ_X_YStrain(SEXP ySEXP, SEXP strainSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -123,16 +128,16 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"ingaasp2rcpp_PQ_eps_xy_f1", (DL_FUNC) &ingaasp2rcpp_PQ_eps_xy_f1, 2},
-    {"ingaasp2rcpp_PQ_Eg_unstrained", (DL_FUNC) &ingaasp2rcpp_PQ_Eg_unstrained, 2},
-    {"ingaasp2rcpp_PQ_Eg_XY", (DL_FUNC) &ingaasp2rcpp_PQ_Eg_XY, 2},
-    {"ingaasp2rcpp_LatticeConst", (DL_FUNC) &ingaasp2rcpp_LatticeConst, 1},
-    {"ingaasp2rcpp_PQ_Y_XStrain", (DL_FUNC) &ingaasp2rcpp_PQ_Y_XStrain, 2},
-    {"ingaasp2rcpp_func4root", (DL_FUNC) &ingaasp2rcpp_func4root, 1},
-    {"ingaasp2rcpp_PQ_X_EgStrain", (DL_FUNC) &ingaasp2rcpp_PQ_X_EgStrain, 2},
-    {"ingaasp2rcpp_PL2Eg_f1", (DL_FUNC) &ingaasp2rcpp_PL2Eg_f1, 1},
-    {"ingaasp2rcpp_Eg2PL_f1", (DL_FUNC) &ingaasp2rcpp_Eg2PL_f1, 1},
-    {"ingaasp2rcpp_PQ_X_YStrain", (DL_FUNC) &ingaasp2rcpp_PQ_X_YStrain, 2},
+    {"_ingaasp2rcpp_PQ_eps_xy_f1", (DL_FUNC) &_ingaasp2rcpp_PQ_eps_xy_f1, 2},
+    {"_ingaasp2rcpp_PQ_Eg_unstrained", (DL_FUNC) &_ingaasp2rcpp_PQ_Eg_unstrained, 2},
+    {"_ingaasp2rcpp_PQ_Eg_XY", (DL_FUNC) &_ingaasp2rcpp_PQ_Eg_XY, 2},
+    {"_ingaasp2rcpp_LatticeConst", (DL_FUNC) &_ingaasp2rcpp_LatticeConst, 1},
+    {"_ingaasp2rcpp_PQ_Y_XStrain", (DL_FUNC) &_ingaasp2rcpp_PQ_Y_XStrain, 2},
+    {"_ingaasp2rcpp_func4root", (DL_FUNC) &_ingaasp2rcpp_func4root, 1},
+    {"_ingaasp2rcpp_PQ_X_EgStrain", (DL_FUNC) &_ingaasp2rcpp_PQ_X_EgStrain, 2},
+    {"_ingaasp2rcpp_PL2Eg_f1", (DL_FUNC) &_ingaasp2rcpp_PL2Eg_f1, 1},
+    {"_ingaasp2rcpp_Eg2PL_f1", (DL_FUNC) &_ingaasp2rcpp_Eg2PL_f1, 1},
+    {"_ingaasp2rcpp_PQ_X_YStrain", (DL_FUNC) &_ingaasp2rcpp_PQ_X_YStrain, 2},
     {NULL, NULL, 0}
 };
 

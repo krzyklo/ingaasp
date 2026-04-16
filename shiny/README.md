@@ -3,14 +3,16 @@ title: "README"
 author: "Krzysztof Kłos"
 date: "5th of Oct 2025"
 output:
+  md_document:
+    variant: gfm  
   html_document:
-    keep_md: yes
+    keep_md: true
   pdf_document:
     latex_engine: lualatex
 ---
 
 
-
+[![DOI](https://zenodo.org/badge/96256606.svg)](https://zenodo.org/badge/latestdoi/96256606)
 [![Build Status](https://travis-ci.org/krzyklo/ingaasp2rcpp.svg?branch=master)](https://travis-ci.org/krzyklo/ingaasp2rcpp)
 
 ### Intro
@@ -53,7 +55,7 @@ InGaAsP calculator as simple web application written in Shiny - web application 
 ### Figures - comparison with reference paper
 The figures below shows digitized data (circles) and **InGaAsP calculator** results (lines) for $Eg,Strain <-> x,y$ transformations in both directions. As we could see below the model accurately reproduces the data from the figures in reference paper. 
 
-![Fig. 1. Calculation of bandgap Eg and Strain from molar fractions X and Y. With circles data reproduced from Fig. 1 b) of the reference paper](README_files/figure-html/unnamed-chunk-1-1.png)
+![Fig. 1. Calculation of bandgap Eg and Strain from molar fractions X and Y. With circles data reproduced from Fig. 1 b) of the reference paper](figure/unnamed-chunk-1-1.png)
 
 The plot above shows the relation between bandgap Eg and strain of various InGaAsP composition variants. 
 It was created by fixing x or y molar fractions, and then vary the other molar fraction between 0 and 1.
@@ -71,7 +73,7 @@ round(PQ_Eg_XY(x,1),digits = 2)
 ## [1] 0.73
 ```
 
-![Fig. 2. As molar fraction vs Ga molar fraction for constant strain and bandgap. Reproduced from Fig. 1 a) of the reference paper](README_files/figure-html/unnamed-chunk-3-1.png)
+![Fig. 2. As molar fraction vs Ga molar fraction for constant strain and bandgap. Reproduced from Fig. 1 a) of the reference paper](figure/unnamed-chunk-3-1.png)
 
 
 In the plot above two types of x and y relation are shown. Firstly, for the cases where strain was fixed, and Eg was varied. The second, where Eg was fixed, and strain varied. Plot of X, and Y molar fractions as function of Eg, and strain is less straightforward to generate, as not all combinations of Eg and strain values have physical meaning (x and y values smaller than 1), and root finding technique need to be employed (bisection).
