@@ -23,6 +23,18 @@ function(input, output, session) {
     }
   })
 
+  observeEvent(input$AddPLButton, {
+    xy<-modPQ_XY_PLStrain(input$PL_in,input$Strain_in/1e6)
+    if(anyNA(xy)) {
+      showNotification("No InGaAsP composition on InP has this PL and strain.",type="error")
+    } else {
+      x<-xy[[1,"X"]]
+      y<-xy[[1,"Y"]]
+      newLine<-c(x,y,Eg2PL_f1(modPQ_Eg_XY(x,y)),modPQ_eps_xy_f1(x,y)*1e6)
+      values$df<-rbind(values$df,newLine)
+    }
+  })
+
   observe({
     if(input$CutLast>0) {
       isolate({
@@ -36,7 +48,7 @@ function(input, output, session) {
   output$table <- renderTable({
     #unlist(values$df)
     values$df
-  }
+  },digits=4
   )
 
   output$plot <- renderPlot({

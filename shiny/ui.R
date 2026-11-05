@@ -27,7 +27,13 @@ navbarPage(title="www.photin.eu",theme = "bootstrap.css",
                                           fluidRow(
                                             column(width=4,numericInput("Ga_x",label = NULL, 0.1,min = 0,max=1,value = 0)),
                                             column(width=4,numericInput("As_y",label = NULL, 0.1,min = 0,max=1, value = 0 )),
-                                            column(1,actionButton("AddButton",label="Add",icon("floppy-o", lib = "font-awesome"))),
+                                            column(1,actionButton("AddButton",label="Add",icon("floppy-o", lib = "font-awesome")))
+                                          ),
+                                          fluidRow(column(4,h6("PL [nm]")), column(4,h6("Strain [ppm], +TS, -CS"))),
+                                          fluidRow(
+                                            column(width=4,numericInput("PL_in",label = NULL,value = 1300,min = 0)),
+                                            column(width=4,numericInput("Strain_in",label = NULL,value = 0)),
+                                            column(1,actionButton("AddPLButton",label="Add",icon("floppy-o", lib = "font-awesome"))),
                                             column(1,offset=8,actionButton("CutLast",label="Cut",icon("cut", lib = "font-awesome")))
                                           ),
                                           fluidRow(

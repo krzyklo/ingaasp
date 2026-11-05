@@ -133,3 +133,43 @@ PQflows_PLMism<-function(PL, mismatch, Ga_flow, As_flow,target_pl,target_mismatc
 }
 
 
+
+#'Vectorized PL, Strain -> X, Y for InGaAsP on InP
+#'
+#'Reverse of \code{PQ_Eg_XY} and \code{PQ_eps_xy_f1}. Uses \code{PQ_X_EgStrain},
+#'which only limits x to 0..1 and fails when there is no root, so y is checked
+#'here. The x=0 and x=1 edges are checked directly, because bisection can not
+#'see a root located exactly at the end of its interval.
+#'
+#'@param PL PL wavelength in nm
+#'@param strain Strain in absolute units, + tensile, - compressive
+#'@return Matrix with columns X and Y, one row per input. Row is NA when no
+#'composition with x and y in 0..1 has this PL and strain.
+#'@export
+#'@examples
+#'modPQ_XY_PLStrain(1300, 0)
+modPQ_XY_PLStrain<-function(PL, strain) {
+  y_tol<-1e-5 # bisection accuracy, for compositions on y=0 or y=1 edge
+  Eg_tol<-1e-8
+  in_range<-function(y) {y >= -y_tol && y <= 1 + y_tol}
+
+  solve_one<-function(p, s) {
+    if(is.na(p) || is.na(s) || p <= 0) return(c(NA_real_, NA_real_))
+    Eg<-ingaasp2rcpp::PL2Eg_f1(p)
+    x<-tryCatch(ingaasp2rcpp::PQ_X_EgStrain(Eg, s), error=function(e) NA_real_)
+    if(!is.na(x)) {
+      y<-ingaasp2rcpp::PQ_Y_XStrain(x, s)
+      if(in_range(y)) return(c(x, min(max(y, 0), 1)))
+    }
+    for(x_edge in c(0, 1)) {
+      y<-ingaasp2rcpp::PQ_Y_XStrain(x_edge, s)
+      if(in_range(y) && abs(ingaasp2rcpp::PQ_Eg_XY(x_edge, y) - Eg) < Eg_tol) {
+        return(c(x_edge, min(max(y, 0), 1)))
+      }
+    }
+    c(NA_real_, NA_real_)
+  }
+
+  matrix(mapply(solve_one, PL, strain), ncol=2, byrow=TRUE,
+         dimnames=list(NULL, c("X", "Y")))
+}
