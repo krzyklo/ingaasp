@@ -1,7 +1,6 @@
-#install.packages("devtools")
-devtools::install_github("krzyklo/ingaasp")
-
-library(devtools)
+# ingaasp2rcpp is installed outside the app, not at start-up:
+# remotes::install_github("krzyklo/ingaasp")
+# shinyapps.io installs it from GitHub as recorded by rsconnect at deploy.
 library(ingaasp2rcpp)
 #library(tibble)
 data("fig1b")
