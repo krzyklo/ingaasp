@@ -1,6 +1,6 @@
 [![DOI](https://zenodo.org/badge/96256606.svg)](https://zenodo.org/badge/latestdoi/96256606)
 [![Build
-Status](https://travis-ci.org/krzyklo/ingaasp2rcpp.svg?branch=master)](https://travis-ci.org/krzyklo/ingaasp2rcpp)
+Status](https://travis-ci.org/krzyklo/ingaasp.svg?branch=master)](https://travis-ci.org/krzyklo/ingaasp)
 
 ### Intro
 
@@ -41,10 +41,10 @@ Type the commands below in R or RStudio:
 
 `install.packages("devtools")`
 
-`devtools::install_github("krzyklo/ingaasp2rcpp")`
+`devtools::install_github("krzyklo/ingaasp")`
 
 The package location on GitHub:
-<https://github.com/krzyklo/ingaasp2rcpp>.
+<https://github.com/krzyklo/ingaasp>.
 
 ### InGaAsP Calculator in web browser
 

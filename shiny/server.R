@@ -1,5 +1,5 @@
 #install.packages("devtools")
-devtools::install_github("krzyklo/ingaasp2rcpp")
+devtools::install_github("krzyklo/ingaasp")
 
 library(devtools)
 library(ingaasp2rcpp)
