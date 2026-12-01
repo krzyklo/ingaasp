@@ -276,7 +276,7 @@ double Eg2PL_f1(double Eg) {
 double PQ_X_YStrain(double y, double strain) {
   double a0=LatticeConst(strain);
   double nom = -a0_InAs*y + a0_InP*y + a0 - a0_InP;
-  double denom = a0_GaAs - a0_GaP*y - a0_InAs*y + a0_InP*y + a0_GaP - a0_InP;
+  double denom = a0_GaAs*y - a0_GaP*y - a0_InAs*y + a0_InP*y + a0_GaP - a0_InP;
   return(nom/denom);
 }
 
