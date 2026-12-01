@@ -5,7 +5,7 @@ const double a0_GaAs=	0.56533;
 const double a0_InAs=	0.60584;
 const double a0_InP=	0.58688;
 const double a0_GaP=	0.54505;
-const double a0_AlAs=	0.54505;
+const double a0_AlAs=	0.56600; // Table I: 5.660 A
 
 const double c11_GaAs=	11.879;
 const double c11_InAs=	 8.329;

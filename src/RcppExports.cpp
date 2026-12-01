@@ -10,6 +10,66 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// AQ_Eg_unstrained
+double AQ_Eg_unstrained(double x, double z);
+RcppExport SEXP _ingaasp2rcpp_AQ_Eg_unstrained(SEXP xSEXP, SEXP zSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type x(xSEXP);
+    Rcpp::traits::input_parameter< double >::type z(zSEXP);
+    rcpp_result_gen = Rcpp::wrap(AQ_Eg_unstrained(x, z));
+    return rcpp_result_gen;
+END_RCPP
+}
+// AQ_eps_xz_f1
+double AQ_eps_xz_f1(double x, double z);
+RcppExport SEXP _ingaasp2rcpp_AQ_eps_xz_f1(SEXP xSEXP, SEXP zSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type x(xSEXP);
+    Rcpp::traits::input_parameter< double >::type z(zSEXP);
+    rcpp_result_gen = Rcpp::wrap(AQ_eps_xz_f1(x, z));
+    return rcpp_result_gen;
+END_RCPP
+}
+// AQ_Eg_XZ
+double AQ_Eg_XZ(double x, double z);
+RcppExport SEXP _ingaasp2rcpp_AQ_Eg_XZ(SEXP xSEXP, SEXP zSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type x(xSEXP);
+    Rcpp::traits::input_parameter< double >::type z(zSEXP);
+    rcpp_result_gen = Rcpp::wrap(AQ_Eg_XZ(x, z));
+    return rcpp_result_gen;
+END_RCPP
+}
+// AQ_Z_XStrain
+double AQ_Z_XStrain(double x, double eps_xy);
+RcppExport SEXP _ingaasp2rcpp_AQ_Z_XStrain(SEXP xSEXP, SEXP eps_xySEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type x(xSEXP);
+    Rcpp::traits::input_parameter< double >::type eps_xy(eps_xySEXP);
+    rcpp_result_gen = Rcpp::wrap(AQ_Z_XStrain(x, eps_xy));
+    return rcpp_result_gen;
+END_RCPP
+}
+// AQ_X_EgStrain
+double AQ_X_EgStrain(double Eg, double eps_xy);
+RcppExport SEXP _ingaasp2rcpp_AQ_X_EgStrain(SEXP EgSEXP, SEXP eps_xySEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< double >::type Eg(EgSEXP);
+    Rcpp::traits::input_parameter< double >::type eps_xy(eps_xySEXP);
+    rcpp_result_gen = Rcpp::wrap(AQ_X_EgStrain(Eg, eps_xy));
+    return rcpp_result_gen;
+END_RCPP
+}
 // PQ_eps_xy_f1
 double PQ_eps_xy_f1(double x, double y);
 RcppExport SEXP _ingaasp2rcpp_PQ_eps_xy_f1(SEXP xSEXP, SEXP ySEXP) {
@@ -128,6 +188,11 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
+    {"_ingaasp2rcpp_AQ_Eg_unstrained", (DL_FUNC) &_ingaasp2rcpp_AQ_Eg_unstrained, 2},
+    {"_ingaasp2rcpp_AQ_eps_xz_f1", (DL_FUNC) &_ingaasp2rcpp_AQ_eps_xz_f1, 2},
+    {"_ingaasp2rcpp_AQ_Eg_XZ", (DL_FUNC) &_ingaasp2rcpp_AQ_Eg_XZ, 2},
+    {"_ingaasp2rcpp_AQ_Z_XStrain", (DL_FUNC) &_ingaasp2rcpp_AQ_Z_XStrain, 2},
+    {"_ingaasp2rcpp_AQ_X_EgStrain", (DL_FUNC) &_ingaasp2rcpp_AQ_X_EgStrain, 2},
     {"_ingaasp2rcpp_PQ_eps_xy_f1", (DL_FUNC) &_ingaasp2rcpp_PQ_eps_xy_f1, 2},
     {"_ingaasp2rcpp_PQ_Eg_unstrained", (DL_FUNC) &_ingaasp2rcpp_PQ_Eg_unstrained, 2},
     {"_ingaasp2rcpp_PQ_Eg_XY", (DL_FUNC) &_ingaasp2rcpp_PQ_Eg_XY, 2},

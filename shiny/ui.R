@@ -21,31 +21,36 @@ navbarPage(title="www.photin.eu",theme = "bootstrap.css",
                         tabPanel("Calculator",
                                  fluidRow(
                                    column(4,
-                                          h4("InGaAsP Calculator"),
+                                          h4("InGaAsP / AlInGaAs Calculator"),
                                           h4("To order InP/InGaAs/InGaAsP wafer visit: www.photin.eu"),
-                                          fluidRow(column(2,h6("x(Ga)")), column(2,h6("y(As)"))),
+                                          fluidRow(column(3,h6("x(Ga)")), column(3,h6("y(As)")), column(3,h6("z(Al)"))),
                                           fluidRow(
-                                            column(width=4,numericInput("Ga_x",label = NULL, 0.1,min = 0,max=1,value = 0)),
-                                            column(width=4,numericInput("As_y",label = NULL, 0.1,min = 0,max=1, value = 0 )),
-                                            column(1,actionButton("AddButton",label="Add",icon("floppy-o", lib = "font-awesome")))
+                                            column(width=3,numericInput("Ga_x",label = NULL, 0.1,min = 0,max=1,value = 0)),
+                                            column(width=3,numericInput("As_y",label = NULL, 0.1,min = 0,max=1, value = 0 )),
+                                            column(width=3,numericInput("Al_z",label = NULL, 0.1,min = 0,max=1, value = 0 )),
+                                            column(2,actionButton("AddButton",label="Add",icon("floppy-o", lib = "font-awesome")))
                                           ),
+                                          h6("z(Al) > 0 is In(1-x-z)Ga(x)Al(z)As with y = 1, z = 0 is InGaAsP"),
                                           fluidRow(column(4,h6("PL [nm]")), column(4,h6("Strain [ppm], +TS, -CS"))),
                                           fluidRow(
                                             column(width=4,numericInput("PL_in",label = NULL,value = 1300,min = 0)),
-                                            column(width=4,numericInput("Strain_in",label = NULL,value = 0)),
-                                            column(1,actionButton("AddPLButton",label="Add",icon("floppy-o", lib = "font-awesome"))),
-                                            column(1,offset=8,actionButton("CutLast",label="Cut",icon("cut", lib = "font-awesome")))
+                                            column(width=4,numericInput("Strain_in",label = NULL,value = 0))
+                                          ),
+                                          fluidRow(
+                                            column(4,actionButton("AddPLButton",label="Add InGaAsP",icon("floppy-o", lib = "font-awesome"))),
+                                            column(4,actionButton("AddPLAQButton",label="Add AlInGaAs",icon("floppy-o", lib = "font-awesome"))),
+                                            column(2,actionButton("CutLast",label="Cut",icon("cut", lib = "font-awesome")))
                                           ),
                                           fluidRow(
                                             tags$br(),
-                                            tags$p('    x,    y,    PL [nm],    Strain [ppm]'),
+                                            tags$p('    x,    y,    z,    PL [nm],    Strain [ppm]'),
                                             column(1,tableOutput("table")),
                                             tags$br()
                                           )
 
 
                                    ),
-                                   column(width=7,plotOutput("plot"),plotOutput("plot1"))
+                                   column(width=7,plotOutput("plot"),plotOutput("plot1"),plotOutput("plot2"))
 
                                    #plotOutput("addPoints")), #server output$plot<-renderPlot(...
                                    #tags$br(),
